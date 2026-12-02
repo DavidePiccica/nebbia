@@ -1,0 +1,66 @@
+{
+  "title": "Hideout di Tingen — 3 livelli (HQ)",
+  "sections": [
+    {
+      "map": "ai-20261030-113917-hideout-hq-livello-1",
+      "label": "Hideout HQ - livello 1",
+      "order": 1
+    },
+    {
+      "map": "ai-20261030-114637-hideout-hq-livello-2",
+      "label": "Hideout HQ - livello 2",
+      "order": 2
+    },
+    {
+      "map": "ai-20261030-114900-hideout-hq-livello-3",
+      "label": "Hideout HQ - livello 3",
+      "order": 3
+    }
+  ],
+  "links": [
+    {
+      "id": "hq-l1-l2",
+      "from": "ai-20261030-113917-hideout-hq-livello-1",
+      "to": "ai-20261030-114637-hideout-hq-livello-2",
+      "x": 1260.0,
+      "y": 780.0,
+      "tx": 900.0,
+      "ty": 500.0,
+      "kind": "stairs",
+      "label": "Scale su"
+    },
+    {
+      "id": "hq-l2-l1",
+      "from": "ai-20261030-114637-hideout-hq-livello-2",
+      "to": "ai-20261030-113917-hideout-hq-livello-1",
+      "x": 900.0,
+      "y": 540.0,
+      "tx": 1260.0,
+      "ty": 780.0,
+      "kind": "stairs",
+      "label": "Scale giù"
+    },
+    {
+      "id": "hq-l2-l3",
+      "from": "ai-20261030-114637-hideout-hq-livello-2",
+      "to": "ai-20261030-114900-hideout-hq-livello-3",
+      "x": 870.0,
+      "y": 450.0,
+      "tx": 620.0,
+      "ty": 90.0,
+      "kind": "stairs",
+      "label": "Scale su"
+    },
+    {
+      "id": "hq-l3-l2",
+      "from": "ai-20261030-114900-hideout-hq-livello-3",
+      "to": "ai-20261030-114637-hideout-hq-livello-2",
+      "x": 620.0,
+      "y": 90.0,
+      "tx": 900.0,
+      "ty": 500.0,
+      "kind": "stairs",
+      "label": "Scale giù"
+    }
+  ]
+}

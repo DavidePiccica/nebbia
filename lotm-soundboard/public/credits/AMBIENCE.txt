@@ -1,0 +1,33 @@
+Ambience & Victorian audio sources (OpenGameArt)
+
+CC0 1.0 (public domain, no attribution required):
+- "Rain (loopable)" — opengameart.org/content/rain-loopable
+- "Wind" — opengameart.org/content/wind
+- "30 CC0 SFX loops" (water_flowing.ogg) — opengameart.org/content/30-cc0-sfx-loops
+- "Fireplace Sound loop" — opengameart.org/content/fireplace-sound-loop
+- "Loopable Dungeon Ambience" — opengameart.org/content/loopable-dungeon-ambience
+- "Creepy Incoherent Chanting" — opengameart.org/content/creepy-incoherent-chanting
+- "Ticking clock" — opengameart.org/content/ticking-clock
+- "Dark Ambiences" — opengameart.org/content/dark-ambiences
+- "Crowd Shouting/Speaking Ambience" — opengameart.org/content/crowd-shoutingspeaking-ambience
+- "Crickets Ambient Noise (loopable)" — opengameart.org/content/crickets-ambient-noise-loopable
+- "Ambient Bird Sounds" — opengameart.org/content/ambient-bird-sounds
+- "Gunshots" (Black Powder) — opengameart.org/content/gunshots
+- "Crow caw" — opengameart.org/content/crow-caw
+- "Typewriter sounds" — opengameart.org/content/typewriter-sounds
+
+CC-BY 3.0 (attribution required):
+- "Rain and Thunder Loop" by DoKashiteru — opengameart.org/content/rain-and-thunder-loop
+- "Horse Gallop Loop" — opengameart.org/content/horse-gallop-loop
+- "Background Rumble Noise" — opengameart.org/content/background-rumble-noise
+- "Dark Factory" — opengameart.org/content/dark-factory
+
+CC-BY-SA 3.0 (attribution + share-alike):
+- "Death Bell" — opengameart.org/content/death-bell
+
+CC-BY-SA 4.0 (attribution + share-alike):
+- "Free General Ambience Sounds" (water streams) — opengameart.org/content/free-general-ambience-sounds
+
+Soundboard SFX by Kenney (kenney.nl), CC0 1.0.
+
+All files are bundled locally under sounds/.

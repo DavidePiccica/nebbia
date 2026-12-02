@@ -1,0 +1,18 @@
+# =====================================================================
+#  Repo NEBBIA — allowlist
+# =====================================================================
+#  La radice del repo è la cartella di campagna LOTM-5e, che contiene
+#  anche il vault Obsidian, i PDF del manuale, le miniature e le cartelle
+#  di lavoro. In repo entrano SOLO i due programmi.
+#
+#  Tutto il resto è ignorato per default; ciò che va versionato è
+#  elencato con "!" qui sotto. Se aggiungi una cartella al progetto,
+#  aggiungila anche in questa lista.
+# =====================================================================
+
+/*
+!/.gitignore
+!/README.md
+!/AVVIA-CAMPAGNA.bat
+!/battlemap/
+!/lotm-soundboard/

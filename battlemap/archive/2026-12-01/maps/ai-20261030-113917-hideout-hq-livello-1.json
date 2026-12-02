@@ -1,0 +1,29 @@
+{
+  "title": "Hideout HQ — livello 1",
+  "subtitle": "Generata con Qwen Image 2.1",
+  "theme": "ai",
+  "order": 60,
+  "notes": "Top-down orthographic battlemap, strict flat 2D view from directly above, roof removed, detailed floor plan, walls seen from above, no perspective, no isometric, balanced exposure, readable detail in shadow, clear room boundaries, readable walls, a Victorian criminal hideout, richly furnished and cluttered: wooden tables, chairs, beds, cabinets, bookshelves, crates, barrels, rugs, fireplaces, candles, oil lamps, paintings, doors with wooden frames, staircases with visible steps and railings, secret doors, papers, bottles, chests, dust and wear, high detail, painted digital battlemap for tabletop RPG, crisp architecture, muted sepia and teal palette, no text, no labels, no numbers, no grid, no people, no watermark. This is level 1 of 3: the ground floor with the main entrance door, a parlor, a kitchen, a storage room and a staircase going up.",
+  "grid": {
+    "px": 70,
+    "offsetX": 0,
+    "offsetY": 0,
+    "feet": 5
+  },
+  "rooms": [],
+  "doors": [],
+  "lights": [],
+  "image": "ai-20261030-113917-hideout-hq-livello-1.webp",
+  "thumb": "thumbs/ai-20261030-113917-hideout-hq-livello-1.jpg",
+  "ai": {
+    "provider": "comfy",
+    "model": "qwen-image-2.1-Q4_K_M",
+    "prompt": "Top-down orthographic battlemap, strict flat 2D view from directly above, roof removed, detailed floor plan, walls seen from above, no perspective, no isometric, balanced exposure, readable detail in shadow, clear room boundaries, readable walls, a Victorian criminal hideout, richly furnished and cluttered: wooden tables, chairs, beds, cabinets, bookshelves, crates, barrels, rugs, fireplaces, candles, oil lamps, paintings, doors with wooden frames, staircases with visible steps and railings, secret doors, papers, bottles, chests, dust and wear, high detail, painted digital battlemap for tabletop RPG, crisp architecture, muted sepia and teal palette, no text, no labels, no numbers, no grid, no people, no watermark. This is level 1 of 3: the ground floor with the main entrance door, a parlor, a kitchen, a storage room and a staircase going up.",
+    "negative": "text, labels, letters, numbers, grid lines, perspective view, isometric, 3d render, people, characters, ceiling, watermark, logo, blurry, low contrast, empty rooms, distorted architecture",
+    "width": 1536,
+    "height": 1024,
+    "steps": 20,
+    "seed": 5051,
+    "created": "2026-10-30T11:39:18"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nebbia — hub della campagna</title>
+  <link rel="stylesheet" href="/css/app.css?v=21">
+</head>
+<body class="launcher">
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="launch-wrap">
+    <header class="launch-hero">
+      <div class="sigil-lg" aria-hidden="true">
+        <span class="sigil-ring"></span>
+        <span class="sigil-star">✦</span>
+      </div>
+      <p class="eyebrow">LOTM · 5E · TINGEN CITY</p>
+      <h1>NEBBIA</h1>
+      <p class="tagline">Il tavolo della campagna.<br>Mappe sul monitor, nebbia nelle mani del DM, suoni per l'atmosfera.</p>
+    </header>
+
+    <section class="cards">
+      <article class="card card-dm">
+        <div class="card-top">
+          <span class="card-icon">☾</span>
+          <span class="card-kicker">Per il Master</span>
+        </div>
+        <h2>Pannello DM</h2>
+        <p>Gestisci mappe, nebbia di guerra, griglia e ping. Tieni la mappa nascosta finché i giocatori non aprono la porta giusta.</p>
+        <a class="btn btn-primary" href="/app.html?view=dm">Apri il pannello <span>→</span></a>
+      </article>
+
+      <article class="card card-player">
+        <div class="card-top">
+          <span class="card-icon">☼</span>
+          <span class="card-kicker">Per il tavolo</span>
+        </div>
+        <h2>Schermo giocatori</h2>
+        <p>Una finestra pulita, senza tool, da trascinare sul monitor disteso sul tavolo. Solo mappa, griglia e nebbia.</p>
+        <button class="btn" id="openPlayer" type="button">Apri lo schermo <span>↗</span></button>
+      </article>
+
+      <article class="card card-sound">
+        <div class="card-top">
+          <span class="card-icon">♫</span>
+          <span class="card-kicker">Per l'atmosfera</span>
+        </div>
+        <h2>The Mysteries</h2>
+        <p>61 effetti, sei tuoni registrati, ambienze a strati, scene pronte e combo. Vive nello stesso server di NEBBIA: non c'è un secondo programma da avviare.</p>
+        <a class="btn" href="/suoni/" target="_blank" rel="noopener">Apri il soundboard <span>↗</span></a>
+      </article>
+    </section>
+
+    <section class="runbook">
+      <h2>In tre passi (NEBBIA)</h2>
+      <ol>
+        <li><strong>Estendi il desktop.</strong> Collega il monitor/TV e premi <kbd>Win</kbd>+<kbd>P</kbd> → <em>Estendi</em>.</li>
+        <li><strong>Apri le due finestre di NEBBIA.</strong> Pannello DM sul portatile, Schermo giocatori sul monitor del tavolo.</li>
+        <li><strong>Premi F11</strong> sullo schermo giocatori e nascondi il cursore. Da lì in poi la nebbia la muovi tu.</li>
+      </ol>
+    </section>
+
+    <section class="library">
+      <div class="library-head">
+        <h2>Mappe in archivio</h2>
+        <span id="mapCount" class="pill">…</span>
+      </div>
+      <div id="mapStrip" class="map-strip"></div>
+      <p class="micro">Le mappe vivono in <code>battlemap/maps/</code>. Puoi aggiungere qualsiasi immagine: basta copiarla lì.</p>
+    </section>
+
+    <footer class="launch-footer">
+      <span>✦</span>
+      <p>Tutto in locale. Nessun account, nessun abbonamento, nessun server esterno.</p>
+      <p class="tiny">Nebbia v1.2 + The Mysteries · pensati per miniature fisiche sul vetro</p>
+    </footer>
+  </main>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    $('#openPlayer').addEventListener('click', () => {
+      const w = window.open('/app.html?view=player', 'nebbia-player',
+        'popup=yes,width=1600,height=900,menubar=no,toolbar=no,location=no,status=no');
+      if (w) w.focus();
+    });
+
+    fetch('/api/state').then(r => r.json()).then(st => {
+      const maps = st.maps || [];
+      $('#mapCount').textContent = maps.length ? `${maps.length} mappe` : 'nessuna mappa';
+      const strip = $('#mapStrip');
+      if (!maps.length) {
+        strip.innerHTML = '<p class="empty">Nessuna mappa trovata. Genera le mappe con <code>python generator/generate.py --all</code>.</p>';
+        return;
+      }
+      strip.innerHTML = maps.slice(0, 8).map(m => `
+        <figure class="strip-item" title="${esc(m.title)}">
+          <img src="${esc(m.thumb)}" alt="${esc(m.title)}" loading="lazy">
+          <figcaption><strong>${esc(m.title)}</strong><span>${esc(m.subtitle || m.theme || '')}</span></figcaption>
+        </figure>`).join('');
+    }).catch(() => {
+      $('#mapCount').textContent = 'server offline';
+    });
+  </script>
+</body>
+</html>
+
+
+

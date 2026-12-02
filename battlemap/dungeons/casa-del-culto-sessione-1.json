@@ -1,0 +1,37 @@
+{
+  "title": "Casa del culto — Sessione 1",
+  "sections": [
+    {
+      "map": "casa-del-culto-piano-terra",
+      "label": "Casa del culto — piano terra"
+    },
+    {
+      "map": "casa-del-culto-piano-superiore",
+      "label": "Casa del culto — piano superiore"
+    }
+  ],
+  "links": [
+    {
+      "id": "cult-stairs-up",
+      "from": "casa-del-culto-piano-terra",
+      "to": "casa-del-culto-piano-superiore",
+      "x": 690.0,
+      "y": 250.0,
+      "tx": 900.0,
+      "ty": 700.0,
+      "kind": "stairs",
+      "label": "Scale su"
+    },
+    {
+      "id": "cult-stairs-down",
+      "from": "casa-del-culto-piano-superiore",
+      "to": "casa-del-culto-piano-terra",
+      "x": 900.0,
+      "y": 700.0,
+      "tx": 690.0,
+      "ty": 250.0,
+      "kind": "stairs",
+      "label": "Scale giù"
+    }
+  ]
+}

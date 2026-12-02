@@ -1,0 +1,29 @@
+{
+  "title": "Hideout HQ — livello 3",
+  "subtitle": "Generata con Qwen Image 2.1",
+  "theme": "ai",
+  "order": 60,
+  "notes": "Top-down orthographic battlemap, strict flat 2D view from directly above, roof removed, detailed floor plan, walls seen from above, no perspective, no isometric, balanced exposure, readable detail in shadow, clear room boundaries, readable walls, a Victorian criminal hideout, richly furnished and cluttered: wooden tables, chairs, beds, cabinets, bookshelves, crates, barrels, rugs, fireplaces, candles, oil lamps, paintings, doors with wooden frames, staircases with visible steps and railings, secret doors, papers, bottles, chests, dust and wear, high detail, painted digital battlemap for tabletop RPG, crisp architecture, muted sepia and teal palette, no text, no labels, no numbers, no grid, no people, no watermark. This is level 3 of 3: the cellar with storage rooms, a secret shrine, barrels, a hidden door and stairs going up.",
+  "grid": {
+    "px": 70,
+    "offsetX": 0,
+    "offsetY": 0,
+    "feet": 5
+  },
+  "rooms": [],
+  "doors": [],
+  "lights": [],
+  "image": "ai-20261030-114900-hideout-hq-livello-3.webp",
+  "thumb": "thumbs/ai-20261030-114900-hideout-hq-livello-3.jpg",
+  "ai": {
+    "provider": "comfy",
+    "model": "qwen-image-2.1-Q4_K_M",
+    "prompt": "Top-down orthographic battlemap, strict flat 2D view from directly above, roof removed, detailed floor plan, walls seen from above, no perspective, no isometric, balanced exposure, readable detail in shadow, clear room boundaries, readable walls, a Victorian criminal hideout, richly furnished and cluttered: wooden tables, chairs, beds, cabinets, bookshelves, crates, barrels, rugs, fireplaces, candles, oil lamps, paintings, doors with wooden frames, staircases with visible steps and railings, secret doors, papers, bottles, chests, dust and wear, high detail, painted digital battlemap for tabletop RPG, crisp architecture, muted sepia and teal palette, no text, no labels, no numbers, no grid, no people, no watermark. This is level 3 of 3: the cellar with storage rooms, a secret shrine, barrels, a hidden door and stairs going up.",
+    "negative": "text, labels, letters, numbers, grid lines, perspective view, isometric, 3d render, people, characters, ceiling, watermark, logo, blurry, low contrast, empty rooms, distorted architecture",
+    "width": 1024,
+    "height": 768,
+    "steps": 12,
+    "seed": 5245,
+    "created": "2026-10-30T11:49:00"
+  }
+}

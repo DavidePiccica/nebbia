@@ -1,0 +1,26 @@
+{
+  "title": "Casa del culto — piano superiore",
+  "subtitle": "Sessione 1 · ballatoio e stanza sigillata · FLUX 3 top-down",
+  "theme": "session1-flux",
+  "order": 55,
+  "notes": "FLUX 3 full top-down, generata da zero senza ritocchi manuali.",
+  "grid": {
+    "px": 96,
+    "offsetX": 48,
+    "offsetY": 32,
+    "feet": 5
+  },
+  "rooms": [],
+  "doors": [],
+  "lights": [],
+  "image": "casa-del-culto-piano-superiore.webp",
+  "thumb": "thumbs/casa-del-culto-piano-superiore.jpg",
+  "ai": {
+    "provider": "openrouter",
+    "model": "black-forest-labs/flux-3-image",
+    "width": 1248,
+    "height": 832,
+    "note": "flat top-down from scratch"
+  },
+  "session": "Sessione 1 — Casa del culto"
+}

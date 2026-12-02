@@ -1,0 +1,26 @@
+Thunder #1–#6 — BigSoundBank
+https://bigsoundbank.com
+
+Author: Joseph SARDIN (Thunder #6: Joseph SARDIN & Axeline T.)
+License: CC0 1.0 Universal (public domain dedication)
+Attribution not required, credited here anyway.
+
+Source pages:
+  Thunder #1  https://bigsoundbank.com/thunder-1-s2718.html
+  Thunder #2  https://bigsoundbank.com/thunder-2-s3113.html
+  Thunder #3  https://bigsoundbank.com/thunder-3-s3114.html
+  Thunder #4  https://bigsoundbank.com/thunder-4-s3115.html
+  Thunder #5  https://bigsoundbank.com/thunder-5-s3116.html
+  Thunder #6  https://bigsoundbank.com/thunder-6-s3179.html
+
+Files in sounds/weather/:
+  thunder-1.ogg  Thunder #1  (long roll)
+  thunder-2.ogg  Thunder #2  (short roll)
+  thunder-3.ogg  Thunder #3  (clap)
+  thunder-4.ogg  Thunder #4  (deep clap)
+  thunder-5.ogg  Thunder #5  (broad roll)
+  thunder-6.ogg  Thunder #6  (near clap)
+
+Processing: static gain to −18 LUFS integrated, true-peak limiter at −1 dB,
+Vorbis q6, 48 kHz mono. No other edits; original recordings remain unmodified
+at the source above.

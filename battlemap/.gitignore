@@ -1,0 +1,16 @@
+# Profilo Edge della finestra "schermo giocatori": si rigenera a ogni avvio
+# e pesa ~155 MB. Mai nel repo.
+.edge-playerfog/
+
+# Stato di sessione locale: mappa corrente, nebbia, segnalini, griglia.
+# Cambia in continuazione mentre giochi, quindi resta fuori dal versionamento.
+runtime/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Sistema
+Thumbs.db
+.DS_Store
+desktop.ini

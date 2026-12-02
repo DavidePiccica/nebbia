@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nebbia — tavolo da battaglia</title>
+  <link rel="stylesheet" href="/css/app.css?v=21">
+</head>
+<body class="app">
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="app">
+    <aside id="sidebar" aria-label="Pannello master">
+      <header class="brand">
+        <div class="sigil" aria-hidden="true">✦</div>
+        <div class="brand-text">
+          <h1>NEBBIA</h1>
+          <p>pannello del master</p>
+        </div>
+        <a class="icon-btn brand-sound" href="/suoni/" target="_blank" rel="noopener"
+           title="The Mysteries — apri il soundboard" aria-label="Apri il soundboard The Mysteries">♫</a>
+      </header>
+
+      <section class="panel panel-maps">
+        <div class="panel-head">
+          <h2>Mappe</h2>
+          <button class="icon-btn" id="reloadMaps" title="Ricarica l'archivio mappe" type="button">⟳</button>
+        </div>
+        <div id="mapList" class="map-list" role="listbox" aria-label="Mappe"></div>
+        <div class="row row-2 map-manage">
+          <button class="btn btn-small" id="mapRename" type="button" disabled>Rinomina</button>
+          <button class="btn btn-small btn-danger" id="mapDelete" type="button" disabled>Elimina</button>
+        </div>
+      </section>
+
+      <section class="panel" id="dungeonPanel">
+        <div class="panel-head">
+          <h2>Dungeon</h2>
+          <span class="panel-tag" id="dungeonTag">—</span>
+        </div>
+        <select id="dungeonSelect" class="text-input" aria-label="Dungeon"></select>
+        <div id="dungeonSections" class="dungeon-list"></div>
+        <div id="dungeonLinks" class="dungeon-links"></div>
+        <div class="row row-2">
+          <button class="btn btn-small" id="dungeonPrev" type="button">◀ Prec.</button>
+          <button class="btn btn-small" id="dungeonNext" type="button">Succ. ▶</button>
+        </div>
+        <label class="check"><input id="carryAllies" type="checkbox" checked>
+          <span>Porta gli alleati nella nuova sezione</span></label>
+        <button class="btn btn-small" id="dungeonNew" type="button">Crea dungeon…</button>
+        <button class="btn btn-small" id="dungeonLink" type="button">Collega porta/scale…</button>
+        <button class="btn btn-small" id="dungeonEditSections" type="button">Gestisci sezioni…</button>
+        <button class="btn btn-small btn-danger" id="dungeonDelete" type="button" hidden>Elimina dungeon</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Nebbia</h2>
+          <span class="panel-tag" id="fogStatus">—</span>
+        </div>
+        <div class="tools" role="radiogroup" aria-label="Strumento nebbia">
+          <button class="tool is-active" data-tool="reveal" type="button"><span class="tool-glyph">◉</span><span>Rivela</span><kbd>1</kbd></button>
+          <button class="tool" data-tool="hide" type="button"><span class="tool-glyph">◌</span><span>Nascondi</span><kbd>2</kbd></button>
+          <button class="tool" data-tool="room" type="button"><span class="tool-glyph">▭</span><span>Stanza</span><kbd>3</kbd></button>
+        </div>
+        <label class="slider-row" for="brush">
+          <span>Pennello</span>
+          <output id="brushOut">90 px</output>
+        </label>
+        <input id="brush" class="range" type="range" min="16" max="380" step="2" value="90">
+        <label class="check"><input id="fogRect" type="checkbox"> <span>Rettangolo / righello: trascina un'area</span></label>
+        <label class="check"><input id="memory" type="checkbox" checked> <span>Memoria delle zone esplorate</span></label>
+        <label class="check"><input id="dmGhost" type="checkbox" checked> <span>Vedi la mappa sotto la nebbia <em>(solo DM)</em></span></label>
+        <div class="row row-2">
+          <button class="btn btn-small" id="revealAll" type="button">Rivela tutto</button>
+          <button class="btn btn-small btn-danger" id="hideAll" type="button">Azzera nebbia</button>
+        </div>
+        <p class="hint" id="fogHint">Trascina sul tavolo per svelare. <kbd>Shift</kbd>+trascina per misurare.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Segnalini</h2>
+          <span class="panel-tag" id="tokenCount">0</span>
+        </div>
+        <div class="token-tools" role="group" aria-label="Tipo di segnalino">
+          <button class="token-btn token-ally" data-token="ally" type="button"><i></i>Alleato</button>
+          <button class="token-btn token-enemy" data-token="enemy" type="button"><i></i>Nemico</button>
+          <button class="token-btn token-neutral" data-token="neutral" type="button"><i></i>Neutro</button>
+        </div>
+        <input id="tokenName" class="text-input" type="text" maxlength="28"
+               placeholder="Nome (opzionale)" autocomplete="off">
+        <div id="tokenList" class="token-list"></div>
+        <button class="btn btn-small" id="tokenClear" type="button">Svuota segnalini</button>
+        <p class="hint">Clicca sulla mappa per piazzare. Trascina un segnalino per spostarlo.
+          <kbd>Canc</kbd> elimina il selezionato.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Misure &amp; effetti</h2>
+          <span class="panel-tag" id="measureTag">—</span>
+        </div>
+        <div class="measure-tools" role="group" aria-label="Righello ed effetti">
+          <button class="measure-btn" data-measure="ruler" type="button">Righello</button>
+          <button class="measure-btn" data-measure="sphere" type="button">Sfera</button>
+          <button class="measure-btn" data-measure="cone" type="button">Cono</button>
+          <button class="measure-btn" data-measure="line" type="button">Linea</button>
+        </div>
+        <div class="measure-size-row">
+          <span id="measureLabel">Raggio</span>
+          <input id="measureMeters" type="number" min="1.5" max="60" step="1.5" value="6">
+          <span>m</span>
+        </div>
+        <div class="measure-chips">
+          <button data-meters="3" type="button">3 m</button>
+          <button data-meters="4.5" type="button">4,5 m</button>
+          <button data-meters="6" type="button">6 m</button>
+          <button data-meters="9" type="button">9 m</button>
+          <button data-meters="12" type="button">12 m</button>
+        </div>
+        <label class="check"><input id="measureSync" type="checkbox" checked>
+          <span>Mostra l'effetto ai giocatori</span></label>
+        <button class="btn btn-small" id="measureClear" type="button">Pulisci effetto</button>
+        <p class="hint">1 casella = 1,5 m. Sfera: clic al centro. Cono/linea: trascina dall'origine.
+          <kbd>Esc</kbd> annulla lo strumento.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Generazione</h2>
+          <span class="panel-tag" id="genBadge">AI</span>
+        </div>
+        <button class="btn btn-primary" id="openGen" type="button">Genera una mappa <span>✦</span></button>
+        <p class="hint">Qwen Image 2.1 locale su ComfyUI · 1536×1024 · gratis ma lento.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Inquadratura</h2></div>
+        <div class="row row-2">
+          <button class="btn btn-small" id="fit" type="button">Adatta <kbd>F</kbd></button>
+          <button class="btn btn-small" id="pingTool" type="button">Ping <kbd>P</kbd></button>
+        </div>
+        <div class="row row-3 zoom-controls" aria-label="Zoom mappa">
+          <button class="btn btn-small" id="zoomOut" type="button" title="Riduci zoom">−</button>
+          <button class="btn btn-small" id="zoomReset" type="button" title="Zoom 1:1">1:1</button>
+          <button class="btn btn-small" id="zoomIn" type="button" title="Aumenta zoom">+</button>
+        </div>
+        <label class="check"><input id="gridToggle" type="checkbox" checked> <span>Griglia</span></label>
+        <label class="check"><input id="labelsToggle" type="checkbox" checked> <span>Nomi delle stanze</span></label>
+        <div class="table-scale">
+          <label class="check"><input id="tableMode" type="checkbox">
+            <span>Scala tavolo 1:1 <em>(blocca lo zoom)</em></span></label>
+          <div class="grid-inputs">
+            <label>Pixel per casella <input id="tablePx" type="number" min="30" max="180" step="1" value="70"></label>
+          </div>
+          <p class="hint">Regola finché una casella sullo schermo misura circa 25 mm
+            (1 casella = 1,5 m di gioco).</p>
+        </div>
+        <details class="advanced">
+          <summary>Calibra la griglia</summary>
+          <div class="grid-inputs">
+            <label>Pixel per casella <input id="gridPx" type="number" min="16" max="300" step="1" value="70"></label>
+            <label>Offset X <input id="gridOx" type="number" step="1" value="0"></label>
+            <label>Offset Y <input id="gridOy" type="number" step="1" value="0"></label>
+          </div>
+          <button class="btn btn-small" id="gridMove" type="button">Sposta griglia a mano</button>
+          <p class="hint" id="gridMoveHint">Trascina la mappa per allineare la griglia. <kbd>Esc</kbd> per uscire.</p>
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Viste salvate</h2>
+          <span class="panel-tag" id="viewCount">0</span>
+        </div>
+        <div class="view-save">
+          <input id="viewName" class="text-input" type="text" maxlength="40"
+                 placeholder="Nome vista (es. Salotto)" autocomplete="off">
+          <button class="btn btn-small" id="viewSave" type="button">Salva</button>
+        </div>
+        <div id="viewList" class="view-list"></div>
+        <label class="check"><input id="syncView" type="checkbox" checked>
+          <span>Sincronizza con lo schermo giocatori</span></label>
+        <p class="hint">Salva l'inquadratura corrente. Clicca una vista per tornarci:
+          con la sincronizzazione attiva si sposta anche il tavolo.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Schermo</h2></div>
+        <button class="btn btn-primary" id="openPlayer" type="button">Apri schermo giocatori <span>↗</span></button>
+        <button class="btn btn-small" id="blackoutBtn" type="button">Schermo nero <kbd>B</kbd></button>
+        <p class="hint">Trascina la finestra sul monitor del tavolo, poi <kbd>F11</kbd>.</p>
+      </section>
+
+      <footer class="side-foot">
+        <details>
+          <summary>Scorciatoie</summary>
+          <ul class="keys">
+            <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> strumenti nebbia · <kbd>4</kbd> rettangolo</li>
+            <li><kbd>[</kbd><kbd>]</kbd> dimensione pennello</li>
+            <li><kbd>+</kbd><kbd>−</kbd> zoom · <kbd>F</kbd> adatta · <kbd>G</kbd> griglia · <kbd>N</kbd> nomi</li>
+            <li><kbd>P</kbd> ping · <kbd>B</kbd> schermo nero</li>
+            <li><kbd>Spazio</kbd>+trascina per spostare la mappa</li>
+            <li><kbd>Shift</kbd>+trascina per misurare</li>
+          </ul>
+        </details>
+        <p class="tiny">Tutto in locale · v1.2</p>
+      </footer>
+    </aside>
+
+    <main id="stage" data-tool="reveal">
+      <canvas id="board" aria-label="Mappa di gioco"></canvas>
+
+      <div id="mapEmpty" class="empty-stage" hidden>
+        <div class="sigil">✦</div>
+        <h2>Nessuna mappa</h2>
+        <p>Scegli una mappa dal pannello del master.</p>
+      </div>
+
+      <div id="hud" class="hud">
+        <div class="hud-title">
+          <p class="hud-kicker" id="pSub">Tingen City</p>
+          <h1 id="pTitle">Nebbia</h1>
+        </div>
+        <div class="hud-actions">
+          <button class="hud-btn" id="pGrid" type="button" title="Griglia (G)">Griglia</button>
+          <button class="hud-btn" id="pFit" type="button" title="Adatta allo schermo (F)">Adatta</button>
+          <button class="hud-btn" id="pFull" type="button" title="Schermo intero">Schermo intero</button>
+        </div>
+      </div>
+
+      <div id="conn" class="conn">Connessione al tavolo…</div>
+      <div id="zoomBadge" class="zoom-badge">100%</div>
+
+      <div id="blackout" class="blackout" hidden>
+        <div class="blackout-inner">
+          <span>☾</span>
+          <p>In pausa</p>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div id="dungeonModal" class="gen-modal" hidden>
+    <div class="dungeon-shell" role="dialog" aria-modal="true" aria-labelledby="dungeonHeading">
+      <header class="gen-head">
+        <div>
+          <p class="eyebrow">MAPPE CONCATENATE</p>
+          <h2 id="dungeonHeading">Crea dungeon</h2>
+        </div>
+        <button class="icon-btn" id="dungeonClose" type="button" title="Chiudi">✕</button>
+      </header>
+      <div class="dungeon-body">
+        <label class="field">
+          <span>Nome del dungeon</span>
+          <input id="dungeonTitle" type="text" maxlength="80" placeholder="Es. Santuario Sotterraneo">
+        </label>
+        <p class="hint">Spunta le mappe nell'ordine delle sezioni. Usa ↑ ↓ per cambiare l'ordine.
+          Durante il gioco potrai passare da una sezione all'altra con “Succ.” e “Prec.”.</p>
+        <div id="dungeonPicker" class="dungeon-picker"></div>
+      </div>
+      <footer class="dungeon-foot">
+        <span id="dungeonCount" class="micro">0 sezioni</span>
+        <div class="dungeon-foot-actions">
+          <button class="btn btn-small" id="dungeonCancel" type="button">Annulla</button>
+          <button class="btn btn-primary" id="dungeonCreate" type="button">Crea dungeon</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="linkModal" class="gen-modal" hidden>
+    <div class="dungeon-shell link-shell" role="dialog" aria-modal="true" aria-labelledby="linkHeading">
+      <header class="gen-head">
+        <div>
+          <p class="eyebrow">PASSAGGIO TRA SEZIONI</p>
+          <h2 id="linkHeading">Collega porta o scale</h2>
+        </div>
+        <button class="icon-btn" id="linkClose" type="button" title="Chiudi">✕</button>
+      </header>
+      <div class="dungeon-body">
+        <p class="hint" id="linkSourceText">Punto di partenza selezionato.</p>
+        <label class="field">
+          <span>Sezione di destinazione</span>
+          <select id="linkTarget"></select>
+        </label>
+        <div class="field-grid">
+          <label class="field">
+            <span>Tipo</span>
+            <select id="linkKind">
+              <option value="door">Porta</option>
+              <option value="stairs" selected>Scale</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Etichetta</span>
+            <input id="linkLabel" type="text" maxlength="40" value="Passaggio">
+          </label>
+        </div>
+        <p class="hint">Dopo la conferma ti porto sulla sezione di destinazione: clicca il
+          punto di arrivo. Il collegamento viene creato nei due sensi.</p>
+      </div>
+      <footer class="dungeon-foot">
+        <span class="micro">1 collegamento</span>
+        <div class="dungeon-foot-actions">
+          <button class="btn btn-small" id="linkCancel" type="button">Annulla</button>
+          <button class="btn btn-primary" id="linkCreate" type="button">Scegli l'arrivo →</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="sectionsModal" class="gen-modal" hidden>
+    <div class="dungeon-shell link-shell" role="dialog" aria-modal="true" aria-labelledby="sectionsHeading">
+      <header class="gen-head">
+        <div>
+          <p class="eyebrow">ORDINE E NOMI</p>
+          <h2 id="sectionsHeading">Gestisci sezioni</h2>
+        </div>
+        <button class="icon-btn" id="sectionsClose" type="button" title="Chiudi">✕</button>
+      </header>
+      <div class="dungeon-body">
+        <p class="hint">Cambia il nome delle sezioni e usa ↑ ↓ per cambiare l'ordine.
+          Puoi togliere una sezione solo se ne restano almeno due.</p>
+        <div id="sectionEditor" class="section-editor"></div>
+      </div>
+      <footer class="dungeon-foot">
+        <span id="sectionCount" class="micro">0 sezioni</span>
+        <div class="dungeon-foot-actions">
+          <button class="btn btn-small" id="sectionCancel" type="button">Annulla</button>
+          <button class="btn btn-primary" id="sectionSave" type="button">Salva sezioni</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="genModal" class="gen-modal" hidden>
+    <div class="gen-shell" role="dialog" aria-modal="true" aria-labelledby="genHeading">
+      <header class="gen-head">
+        <div>
+          <p class="eyebrow">COMFYUI · QWEN IMAGE 2.1</p>
+          <h2 id="genHeading">Generazione mappa</h2>
+        </div>
+        <button class="icon-btn" id="genClose" type="button" title="Chiudi">✕</button>
+      </header>
+
+      <div class="gen-body">
+        <section class="gen-form">
+          <div class="gen-presets" aria-label="Preset rapidi">
+            <button type="button" data-preset="safehouse">Safehouse</button>
+            <button type="button" data-preset="manor">Villa</button>
+            <button type="button" data-preset="warehouse">Magazzino</button>
+            <button type="button" data-preset="sewer">Fogne</button>
+            <button type="button" data-preset="street">Strada</button>
+            <button type="button" data-preset="crypt">Cripta</button>
+            <button type="button" data-preset="hideout">Hideout</button>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Luogo</span>
+              <select id="genType">
+                <option value="safehouse">Safehouse vittoriana</option>
+                <option value="manor">Villa nobiliare</option>
+                <option value="warehouse">Magazzino abbandonato</option>
+                <option value="sewer">Fogne</option>
+                <option value="street">Strada di Tingen</option>
+                <option value="crypt">Cripta</option>
+                <option value="cathedral">Cattedrale</option>
+                <option value="asylum">Manicomio / ospedale</option>
+                <option value="other">Altro</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Atmosfera e luce</span>
+              <select id="genLight">
+                <option value="candle">Notte a lume di candela</option>
+                <option value="gas">Sera, lampade a gas</option>
+                <option value="rain">Giorno piovoso</option>
+                <option value="fog">Nebbia fitta</option>
+                <option value="moon">Luce lunare</option>
+                <option value="dark">Interno cupo</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Dettagli architettonici</span>
+            <textarea id="genDetails" rows="3" placeholder="Es. salone con camino, biblioteca, corridoio stretto, scala centrale…"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Dettagli extra</span>
+            <textarea id="genExtra" rows="2" placeholder="Es. tappeti rossi, candelabri, specchi rotti, macchie di sangue, simboli occulti…"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Titolo della mappa</span>
+            <input id="genTitle" type="text" maxlength="80" placeholder="Es. Villa Ashworth — salone">
+          </label>
+
+          <label class="field">
+            <span>Prompt finale <em>(modificabile)</em></span>
+            <textarea id="genPrompt" rows="7" maxlength="5000"></textarea>
+          </label>
+          <div class="gen-prompt-actions">
+            <button class="link-btn" id="genCompose" type="button">Ricomponi dal form</button>
+            <span id="genChars">0 / 5000</span>
+          </div>
+
+          <details class="advanced gen-advanced">
+            <summary>Parametri avanzati</summary>
+            <label class="field">
+              <span>Negative prompt</span>
+              <textarea id="genNegative" rows="2"></textarea>
+            </label>
+            <div class="field-grid field-grid-3">
+              <label class="field">
+                <span>Formato</span>
+                <select id="genSize">
+                  <option value="1536x1024">1536×1024 (3:2)</option>
+                  <option value="1344x896">1344×896 (veloce)</option>
+                  <option value="1024x1024">1024×1024</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Step</span>
+                <input id="genSteps" type="number" min="4" max="50" step="1" value="20">
+              </label>
+              <label class="field">
+                <span>Seed <em>(0 = casuale)</em></span>
+                <input id="genSeed" type="number" min="0" step="1" value="0">
+              </label>
+            </div>
+            <label class="check"><input id="genAutoOpen" type="checkbox" checked> <span>Apri la mappa appena è pronta</span></label>
+            <label class="check"><input id="genMulti" type="checkbox"> <span>Dungeon multi-livello <em>(genera più sezioni collegate)</em></span></label>
+            <div id="genMultiFields" class="field-grid" hidden>
+              <label class="field">
+                <span>Livelli</span>
+                <select id="genLevels">
+                  <option value="2">2 livelli</option>
+                  <option value="3" selected>3 livelli</option>
+                  <option value="4">4 livelli</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Nome dungeon</span>
+                <input id="genDungeonTitle" type="text" maxlength="60" placeholder="Es. Hideout di Tingen">
+              </label>
+            </div>
+          </details>
+        </section>
+
+        <aside class="gen-side">
+          <div class="gen-status" id="genStatus">
+            <div class="gen-empty">
+              <span class="gen-glyph">✦</span>
+              <p>Controllo ComfyUI…</p>
+            </div>
+          </div>
+
+          <div class="gen-preview" id="genPreview"></div>
+
+          <div class="gen-actions">
+            <button class="btn btn-primary" id="genStart" type="button">Genera con Qwen locale</button>
+            <button class="btn btn-small" id="genOpenAI" type="button" disabled
+                    title="Richiede OPENAI_API_KEY">Prova con OpenAI <em>(a pagamento)</em></button>
+            <button class="btn btn-small btn-danger" id="genCancel" type="button" hidden>Annulla generazione</button>
+            <p class="hint" id="genHint">Il modello locale può impiegare diversi minuti. Puoi chiudere questa finestra: la generazione continua.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="boot" class="boot">
+    <div class="sigil boot-sigil">✦</div>
+    <p>Preparo il tavolo…</p>
+  </div>
+
+  <script src="/js/app.js?v=21"></script>
+</body>
+</html>
+
+
+
