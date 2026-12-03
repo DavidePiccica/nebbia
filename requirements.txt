@@ -1,0 +1,9 @@
+# Dipendenze Python di NEBBIA.
+#   python -m pip install -r requirements.txt
+#
+# server.py e ai.py usano Pillow (compositing delle mappe, ritagli, esposizione).
+# Il generatore procedurale (battlemap/generator/) usa anche numpy.
+# Il soundboard (lotm-soundboard/servi.py) non ha dipendenze: solo libreria standard.
+
+Pillow>=10.0
+numpy>=1.24

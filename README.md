@@ -26,6 +26,12 @@ Se la porta 8765 è occupata il server ne sceglie un'altra e stampa l'indirizzo 
 
 ## Dopo un clone
 
+Serve **Python 3.10+** con due librerie:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
 La cartella `lotm-soundboard/dist/` — la build che NEBBIA serve su `/suoni/` — non è
 versionata. Al primo avvio su una macchina nuova, con **Node 20+**:
 
@@ -37,6 +43,10 @@ npm run build
 
 Poi `AVVIA-CAMPAGNA.bat` funziona come sempre. Per lavorare sul soundboard: `npm run dev`
 nella stessa cartella.
+
+Lo stato della serata (`battlemap/runtime/state.json`) è locale: la nebbia e i segnalini
+non viaggiano con il repo. Mappe e dungeon invece sì, perché stanno in
+`battlemap/maps/` e `battlemap/dungeons/`.
 
 ## Struttura
 
